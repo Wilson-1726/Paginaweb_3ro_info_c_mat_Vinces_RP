@@ -1,0 +1,607 @@
+/* ==========================================
+   ESTILOS GENERALES Y CONFIGURACIÓN PREVIA
+   ================================---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body {
+    background-color: #0b0b0b !important;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* Pantalla de carga */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #050505;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+.loading-logo {
+    width: 120px;
+    animation: pulseLogo 1.5s infinite alternate;
+}
+
+@keyframes pulseLogo {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    100% { transform: scale(1.05); opacity: 1; }
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    background: rgba(11, 11, 11, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+}
+
+.menu-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.menu-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 16px;
+    margin-right: 10px;
+}
+
+.menu-icon .bar {
+    width: 100%;
+    height: 2px;
+    background-color: #fff;
+}
+
+.menu-text {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.logo-img {
+    height: 35px;
+}
+
+.nav-right ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-right ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.nav-right ul li a:hover {
+    color: #888;
+}
+
+/* Menú desplegable */
+.dropdown-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.dropdown-content {
+    text-align: center;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: -60px;
+    right: 0;
+    font-size: 2.5rem;
+    cursor: pointer;
+}
+
+.dropdown-content ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.dropdown-content ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    transition: color 0.3s;
+}
+
+.dropdown-content ul li a:hover {
+    color: #d4af37;
+}
+
+/* Banner Principal */
+.banner {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('Perfomante.webp') center/cover no-repeat;
+    background-color: #0b0b0b;
+    display: flex;
+    align-items: flex-end;
+    padding: 80px 5%;
+}
+
+.banner-content .banner-subtitle {
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    color: #aaa;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.banner-content .banner-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   SECCIÓN MODELOS & CARRUSEL (FONDO BLANCO)
+   ================================---------- */
+.models-section {
+    padding: 100px 5%;
+    background-color: #ffffff !important; /* Fondo blanco forzado */
+    color: #111111; /* Texto oscuro para contraste */
+}
+
+.models-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+}
+
+.models-main-title {
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    color: #111111;
+}
+
+.discover-all {
+    color: #555555;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.discover-all:hover {
+    color: #000000;
+}
+
+.carousel-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.carousel-track-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+.carousel-slide {
+    display: flex;
+    justify-content: center;
+}
+
+.model-card {
+    width: 100%;
+    max-width: 900px;
+    background: #f4f4f6; /* Fondo gris muy claro elegante para contraste en blanco */
+    border: 1px solid #dcdce0;
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.model-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+    color: #111111;
+}
+
+.model-slogan {
+    font-size: 0.9rem;
+    color: #666666;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+.model-image-container {
+    position: relative;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.model-car-img {
+    position: absolute;
+    max-width: 90%;
+    max-height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+    transform: scale(0.95);
+    pointer-events: none;
+}
+
+.model-car-img.active-car {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.model-actions-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.explore-btn, .config-action-btn {
+    background: transparent;
+    border: 1px solid #111111;
+    color: #111111;
+    padding: 12px 25px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+.explore-btn:hover, .config-action-btn:hover {
+    background: #111111;
+    color: #ffffff;
+}
+
+.config-action-btn {
+    border-color: #888888;
+}
+
+.config-mini-logo {
+    height: 16px;
+    filter: invert(1); /* Invertido para que se vea bien en botones oscuros/claros */
+}
+
+.carousel-btn {
+    background: rgba(0, 0, 0, 0.08);
+    border: none;
+    color: #111111;
+    font-size: 1.5rem;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    z-index: 10;
+    transition: background 0.3s;
+}
+
+.carousel-btn:hover {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.prev-btn { position: absolute; left: -20px; }
+.next-btn { position: absolute; right: -20px; }
+
+/* Vista Explorar / Detalle Automático */
+.explore-detail-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0b0b0b;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 5%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.explore-detail-screen.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.detail-back-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.8rem;
+    cursor: pointer;
+    align-self: flex-start;
+    margin-bottom: 20px;
+}
+
+.detail-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    align-items: center;
+}
+
+.detail-header-info {
+    text-align: center;
+}
+
+.detail-title {
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.detail-subtitle-inline {
+    font-size: 1.2rem;
+    color: #888;
+    margin-left: 10px;
+}
+
+.specs-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: #141414;
+    padding: 15px 30px;
+    border-radius: 8px;
+    border: 1px solid #222;
+}
+
+.spec-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.spec-label {
+    font-size: 0.75rem;
+    color: #777;
+    letter-spacing: 1px;
+}
+
+.spec-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.spec-divider {
+    width: 1px;
+    height: 25px;
+    background: #333;
+}
+
+.detail-image-container {
+    width: 100%;
+    max-width: 800px;
+    height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.detail-car-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: all 0.5s ease;
+}
+
+/* Pantalla de Configuración */
+.configurator-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0b0b0b;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 5%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.configurator-screen.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.config-back-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+.config-studio-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.config-car-view {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.config-car-img {
+    max-width: 80%;
+    max-height: 50vh;
+    object-fit: contain;
+    transition: filter 0.3s ease;
+}
+
+.configurator-panel {
+    width: 100%;
+    max-width: 600px;
+    background: #141414;
+    border: 1px solid #222;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.config-models-selector {
+    display: flex;
+    gap: 10px;
+}
+
+.config-model-tab {
+    background: transparent;
+    border: 1px solid #333;
+    color: #aaa;
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.config-model-tab.active {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+.config-colors-row {
+    display: flex;
+    gap: 15px;
+}
+
+.color-option-card {
+    padding: 5px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+.color-option-card.active {
+    border-color: #fff;
+}
+
+.color-preview-box {
+    width: 35px;
+    height: 35px;
+    border-radius: 4px;
+}
+
+.color-preview-box.white {
+    background: #ffffff;
+    border: 1px solid #ddd;
+}
+
+.color-name-display {
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    color: #aaa;
+}
+
+/* ==========================================
+   SECCIÓN DE VIDEOS (Fondo oscuro original)
+   ================================---------- */
+.videos-section {
+    width: 100%;
+    padding: 90px 5%;
+    background-color: #0b0b0b !important;
+    color: #ffffff;
+    text-align: center;
+    border-top: 1px solid #1a1a1a;
+}
+
+.videos-header {
+    margin-bottom: 40px;
+}
+
+.videos-main-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.videos-subtitle {
+    font-size: 1rem;
+    color: #888;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.video-container-main {
+    max-width: 1000px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    border: 1px solid #222;
+    background-color: #000;
+}
+
+.featured-video {
+    width: 100%;
+    height: auto;
+    display: block;
+    background-color: #000;
+}

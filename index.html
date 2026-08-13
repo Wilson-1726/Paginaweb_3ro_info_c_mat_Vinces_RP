@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTO SPEED - Performance</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Pantalla de carga tipo overlay -->
+    <div class="loading-screen" id="loading-screen">
+        <div class="loading-content">
+            <img src="logo.png" alt="Tu Logo" class="loading-logo">
+        </div>
+    </div>
+
+    <!-- Vista de Configuración Estilo Estudio (Pantalla Completa) -->
+    <div class="configurator-screen" id="configurator-screen">
+        <button class="config-back-btn" id="config-back-btn">&#8592; VOLVER</button>
+        
+        <div class="config-studio-container">
+            <!-- Visualizador del carro seleccionado -->
+            <div class="config-car-view">
+                <img src="Perfomante.webp" alt="Auto Configurable" class="config-car-img" id="config-car-img">
+            </div>
+
+            <!-- Panel de opciones inferior -->
+            <div class="configurator-panel">
+                <!-- Selector de Modelos -->
+                <div class="config-models-selector">
+                    <button class="config-model-tab active" data-index="0" data-img="Perfomante.webp">URUS</button>
+                    <button class="config-model-tab" data-index="1" data-img="Temerario.webp">TEMERARIO</button>
+                    <button class="config-model-tab" data-index="2" data-img="Revuelto.png">REVUELTO</button>
+                </div>
+
+                <!-- Selector de Colores Neutros Reales -->
+                <div class="config-colors-row">
+                    <div class="color-option-card active" data-color="original" data-color-label="NEGRO / ORIGINAL">
+                        <div class="color-preview-box" style="background: #111;"></div>
+                    </div>
+                    <div class="color-option-card" data-color="white" data-color-label="BIANCO MONOCERUS (BLANCO)">
+                        <div class="color-preview-box white"></div>
+                    </div>
+                    <div class="color-option-card" data-color="silver" data-color-label="GRIGIO TITANS (GRIS PLATA)">
+                        <div class="color-preview-box" style="background: #aaa;"></div>
+                    </div>
+                </div>
+
+                <div class="color-name-display" id="color-name-display">NEGRO / ORIGINAL</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista de Detalle Automática (Rotación cada 1.5 segundos) -->
+    <div class="explore-detail-screen" id="explore-detail-screen">
+        <button class="detail-back-btn" id="detail-back-btn">&#8592;</button>
+        
+        <div class="detail-content-wrapper">
+            <div class="detail-header-info">
+                <h1 class="detail-title" id="detail-title">URUS SE <span class="detail-subtitle-inline" id="detail-subtitle">PERFORMANTE</span></h1>
+                
+                <div class="specs-container">
+                    <div class="spec-item">
+                        <span class="spec-label">POWER</span>
+                        <span class="spec-value" id="spec-power">812 CV</span>
+                    </div>
+                    <div class="spec-divider"></div>
+                    <div class="spec-item">
+                        <span class="spec-label">MAX SPEED</span>
+                        <span class="spec-value" id="spec-speed">312 KM/H</span>
+                    </div>
+                    <div class="spec-divider"></div>
+                    <div class="spec-item">
+                        <span class="spec-label">0-100 KM/H</span>
+                        <span class="spec-value" id="spec-accel">3.3 S</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-image-container">
+                <img src="Perfomante.webp" alt="Carro Detalle" class="detail-car-img" id="detail-car-img-detail">
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de navegación superior -->
+    <header class="navbar">
+        <div class="menu-container" id="menu-btn">
+            <div class="menu-icon">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <span class="menu-text">MENÚ</span>
+        </div>
+
+        <div class="logo-container">
+            <img src="Logo.png" alt="Logo" class="logo-img">
+        </div>
+
+        <nav class="nav-right">
+            <ul>
+                <li><a href="#servicios" class="load-link">Servicios</a></li>
+                <li><a href="#logros" class="load-link">Logros</a></li>
+                <li><a href="#videos" class="load-link">Videos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Menú Desplegable con efecto desvanecido -->
+    <div class="dropdown-menu" id="dropdown-menu">
+        <div class="dropdown-content">
+            <div class="close-btn" id="close-btn">&times;</div>
+            <ul>
+                <li><a href="#inicio" class="load-link">Inicio</a></li>
+                <li><a href="#modelo" class="load-link">Modelo</a></li>
+                <li><a href="#videos" class="load-link">Videos</a></li>
+                <li><a href="#noticias" class="load-link">Noticias</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Sección de Banner Principal -->
+    <section class="banner" id="inicio">
+        <div class="banner-content">
+            <span class="banner-subtitle">URUS</span>
+            <h1 class="banner-title">Speed that defies limits</h1>
+        </div>
+    </section>
+
+    <!-- Sección de Modelos -->
+    <section class="models-section" id="modelo">
+        <div class="models-header">
+            <h2 class="models-main-title">MODELOS</h2>
+            <a href="#" class="discover-all load-link">DESCUBRIR TODOS LOS MODELOS &rarr;</a>
+        </div>
+
+        <div class="carousel-container">
+            <button class="carousel-btn prev-btn" id="prev-btn" type="button">&#10094;</button>
+
+            <div class="carousel-track-container">
+                <div class="carousel-slide" id="carousel-slide">
+                    <div class="side-car-wrapper" id="side-car-wrapper"></div>
+
+                    <div class="model-card">
+                        <div class="model-logo" id="model-logo">URUS</div>
+                        <h3 class="model-slogan" id="model-slogan">URUS AT ITS PEAK</h3>
+                        
+                        <div class="model-image-container">
+                            <img src="Perfomante.webp" alt="Performante" class="model-car-img active-car" data-index="0">
+                            <img src="Temerario.webp" alt="Temerario" class="model-car-img" data-index="1">
+                            <img src="Revuelto.png" alt="Revuelto" class="model-car-img" data-index="2">
+                        </div>
+
+                        <div class="model-actions-container">
+                            <button type="button" class="explore-btn" id="trigger-explore-btn">
+                                <span>EXPLORAR EL MODELO</span>
+                                <span class="arrow">&rarr;</span>
+                            </button>
+
+                            <button type="button" class="config-action-btn" id="trigger-config-btn">
+                                <span class="config-action-text">INICIAR CONFIGURACIÓN</span>
+                                <div class="config-action-icon">
+                                    <img src="logo.png" alt="Logo Icon" class="config-mini-logo">
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-btn next-btn" id="next-btn" type="button">&#10095;</button>
+        </div>
+    </section>
+
+    <!-- Sección de Videos con VideoLambo -->
+    <section class="videos-section" id="videos">
+        <div class="videos-header">
+            <h2 class="videos-main-title">EXPERIENCIA EN MOVIMIENTO</h2>
+            <p class="videos-subtitle">Siente la potencia y el diseño en acción</p>
+        </div>
+
+        <div class="video-container-main">
+            <video class="featured-video" controls poster="Perfomante.webp">
+                <source src="VideoLambo.mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
